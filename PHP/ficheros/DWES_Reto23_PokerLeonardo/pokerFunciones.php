@@ -69,7 +69,7 @@ $cartas=[];
         ($cartas[0] == $cartas[1] && $cartas[1] == $cartas[3]) ||
         ($cartas[0] == $cartas[2] && $cartas[2] == $cartas[3]) ||
         ($cartas[1] == $cartas[2] && $cartas[2] == $cartas[3])){//NO: ($cartas[0]||$cartas[1]==$cartas[2]||$cartas[3])
-            return "Trio";
+            return "Trío";
             }
 
         if (
@@ -88,7 +88,7 @@ $cartas=[];
         $cartas[2] == $cartas[3]){
             return"Pareja";
         }
-        
+        //si no estra en ninguno devuleve null
 
 }//OTRA FORMA: array_count_values($cartas) cuenta repeticiones y ordenar con sort()
 function jugar($arrayJugadoresCartas){
@@ -100,6 +100,77 @@ function jugar($arrayJugadoresCartas){
     return $arrayJugadoresCartas;
 }
 
+function calcularPremio($arrayJugadoresCartas, $apuesta){
+$jugadores=jugar($arrayJugadoresCartas);
+foreach ($jugadores as $clave=>$jugador){
+    if ($jugadores[$clave]["resultado"]=="Poker"){
+        $premio=$apuesta;
+    }
+    else if ($jugadores[$clave]["resultado"]=="Trío"){
+        $premio=0.7*$apuesta;
+    }
+    else if ($jugadores[$clave]["resultado"]=="Doble pareja"){
+        $premio=0.7*$apuesta;
+    }
+    else if ($jugadores[$clave]["resultado"]=="Pareja"){
+        $premio=0.7*$apuesta;
+    }
+    else{
+        $premio=0;
+    }
+}
+return $premio;
+}
+/*foreach ($arrayJugadoresCartasPuntuacion as $jugador){//o:as $jugador => $datos y acceder con $datos['puntuacion']
+   foreach ($jugador['puntuacion'] as $puntuaciones) { */
 
+
+
+function calcularPremioIndividual($arrayJugadoresCartas,$apuesta) {
+$premioTotal=calcularPremio($arrayJugadoresCartas, $apuesta) ;   
+$numGanadores = 0;
+$premioIndividual = 0;
+$arrayCompleto = [];
+foreach ($arrayJugadoresCartas as $clave => $jugador){
+    if (!isset($jugador['resultado']))  {
+        $numGanadores++;
+        $arrayJugadoresCartas[$clave]["ganador"] = true;
+    }
+}
+if ($numGanadores>0) {//sino, se queda como esta inicializada en 0
+    $premioIndividual = $premioTotal/$numGanadores;
+}
+foreach ($arrayJugadoresCartas as $jugador => $datos) {
+$premio = 0;
+    if ($datos['ganador']) {
+        $premio = $premioIndividual;
+    }
+    $arrayCompleto[$jugador] = [
+        'premio' => $premio
+        ];
+}
+return $arrayCompleto;
+} 
+
+/*NOTA FUNCION ISSET 
+$var = "Hello";
+if (isset($var)) {
+    echo "Variable is set."; // Output: Variable is set.
+}
+$var = null;
+if (!isset($var)) {
+    echo "Variable is not set."; // Output: Variable is not set.
+}
+$arr = ['key' => 'value'];
+if (isset($arr['key'])) {
+    echo "Array element exists."; // Output: Array element exists.
+}
+unset($arr['key']);
+if (!isset($arr['key'])) {
+    echo "Array element removed."; // Output: Array element removed.
+}
+
+
+*/
 
 ?>
