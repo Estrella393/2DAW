@@ -37,6 +37,12 @@
 
     var_dump($partida);
 
+    $arrayCompleto=calcularPremioIndividual($partida,$bote);
+
+    var_dump($arrayCompleto);
+
+
+
 
 
 
