@@ -19,4 +19,7 @@ set_exception_handler("myException");
 function formatoEspañol($numero){
 	return (float)str_replace(',', '.', str_replace('.', '', $numero));
 }
+
+
+
 ?>
