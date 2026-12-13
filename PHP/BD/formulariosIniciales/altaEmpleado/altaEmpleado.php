@@ -79,9 +79,13 @@ try {
 }
 catch(PDOException $e)
 {
+    if ($conn != null && $conn->inTransaction()) {//necesario pq Excepción capturada: There is no active transaction
+    $conn->rollBack();//IMPORTANTE: en caso de error hara un rollback (porque si diera error el segundo error es necesario borrar el primer insert)
+    
+    }
     echo "Error:". $e->getMessage();
 }
-$conn = null;
+$conn = null;//posible mejora: meterlo dentro de un if (isset($conn) por si la conexión no se llega a producir
 
 
 
@@ -94,22 +98,22 @@ $conn = null;
     <form name='alta' action=altaEmpleado.php method='post'>
 
         <label for="dni">DNI:</label>
-        <input name='dni' type='text' size=15><br>
+        <input id='dni' name='dni' type='text' size=15><br>
 
         <label for="nombre">Nombre:</label>
-        <input name='nombre' type='text' size=15><br>
+        <input id='nombre' name='nombre' type='text' size=15><br>
 
         <label for="ape1">Primer apellido:</label>
-        <input name='ape1' type='text' size=15><br>
+        <input id='ape1' name='ape1' type='text' size=15><br>
 
         <label for="ape2">Segundo apellido:</label>
-        <input name='ape2' type='text' size=15><br>
+        <input id='ape2' name='ape2' type='text' size=15><br>
 
         <label for="fechaNac">Fecha de nacimiento: </label><!--por defecto es formato  AAAA-MM-DD -->
-        <input name='fechaNac' type="date" size=15><br>
+        <input id='fechaNac' name='fechaNac' type="date" size=15><br>
 
         <label for="salario">Salario: </label>
-        <input name='salario' type="number" size=15><br>
+        <input id='salario' name='salario' type="number" size=15><br>
 
         <label for="dpto">Elige un departamento:</label>
         <select id="dpto" name="opciones">
