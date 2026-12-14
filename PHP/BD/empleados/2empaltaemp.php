@@ -15,14 +15,20 @@ try {
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     
     //desplegable
+    
     $stmt = $conn->prepare("SELECT cod_dpto, nombre_dpto FROM departamento");
+    var_dump($conn->inTransaction());
     $stmt->execute();
+    var_dump($conn->inTransaction());
+    var_dump($conn->getAttribute(PDO::ATTR_AUTOCOMMIT));
+var_dump($conn->inTransaction());
     //tiene que ir obligatoriamente despues de excute, ya que utilizo los datos del "prepare" que solo ejecutara si pongo execute
     $datos = $stmt->fetchAll(PDO::FETCH_ASSOC);//me da array de arrays cuyas claves son los nombres de las columnas. Con PDO::FETCH_BOTH:$datos[0]['cod_dpto'], $datos[0]['nom_dpto']  
-        
+
     
 
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+       
         $dni = limpiar($_POST["dni"]);
         $nombre = limpiar($_POST["nombre"]);
         $ape1 = limpiar($_POST["ape1"]);
@@ -32,9 +38,8 @@ try {
         $seleccionDpto = limpiar($_POST["opciones"]);//aqui se usa el name, no el id
         $fechaAlta = limpiar($_POST["fechaAlta"]);
 
-        var_dump($conn->inTransaction());
         $conn->beginTransaction();//mejor dentro del if, asi solo se abre cuando hago POST
-        var_dump($conn->inTransaction());
+     
         
 
         //insertar
