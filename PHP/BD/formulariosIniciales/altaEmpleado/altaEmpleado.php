@@ -85,9 +85,9 @@ catch(PDOException $e)
     }
     echo "Error:". $e->getMessage();
 }
-$conn = null;//posible mejora: meterlo dentro de un if (isset($conn) por si la conexión no se llega a producir
-
-
+if (isset($conn)){//por si no se llegara a hacer la conexion
+    $conn = null;
+}
 
 ?>
 

@@ -8,7 +8,7 @@ try {
     $conn=crearConn();
     
     //desplegables
-    $desplegable1=crearInfoDesplegable("SELECT dni FROM empleado",$conn);
+    $desplegable1=crearInfoDesplegable("SELECT dni FROM empleado",$conn);//devuelven el value , nunca el texto visible
     $desplegable2=crearInfoDesplegable("SELECT cod_dpto, nombre_dpto FROM departamento", $conn);
        
     
@@ -16,29 +16,54 @@ try {
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $seleccionDpto = limpiar($_POST["dpto"]);
         $seleccionDNI = limpiar($_POST["dni"]);
-
-        /*$conn->beginTransaction();//mejor dentro del if, asi solo se abre cuando hago POST
+        $fechaHoy = date("Y-m-d");//FORMATO BD: YYYY-DD-
         
-       
 
- 
+        $conn->beginTransaction();
 
+        $stmt = $conn->prepare("UPDATE emple_depart SET fecha_fin= :fechaAlta_sql
+        WHERE dni=:dni_sql");   //si cambiara varias veces de departamento deberia añadir AND fecha_fin IS NULL para que no se cambie en todos los antiguos departamentos                     
 
-        $conn->commit();
+        $stmt->bindParam(':dni_sql', $seleccionDNI_sql);
+        $stmt->bindParam(':fechaAlta_sql', $fechaHoy_sql);
 
-        echo "Se ha insertado correctamente";*/
+        $seleccionDNI_sql = $seleccionDNI;
+        $fechaHoy_sql = $fechaHoy;
+    
+        $stmt->execute();
+
+        
+        $stmt2 = $conn->prepare("INSERT INTO emple_depart (dni, cod_dpto, fecha_ini,fecha_fin)
+                               VALUES (:dni_sql,:cod_dpto_sql, :fechaAlta_sql, null)");                        
+
+        $stmt2->bindParam(':cod_dpto_sql', $seleccionDpto_sql);
+        $stmt2->bindParam(':dni_sql', $seleccionDNI_sql);
+        $stmt2->bindParam(':fechaAlta_sql', $fechaHoy_sql);
+
+        
+        // insertar
+        $seleccionDpto_sql = $seleccionDpto;
+        $seleccionDNI_sql = $seleccionDNI;
+        $fechaHoy_sql = $fechaHoy;
+    
+
+        $stmt2->execute();
+        commit($conn);
+
+        echo "Se ha insertado correctamente";
 
         
         }
 }
 catch(PDOException $e)
 {
-    if ($conn != null && $conn->inTransaction()) {
-        $conn->rollBack();
-    }
+    rollBack($conn);
     echo "Error:". $e->getMessage();
 }
-$conn = null;
+if (isset($conn)){//por si no se llegara a hacer la conexion
+    $conn = null;
+}
+
 
 
 
