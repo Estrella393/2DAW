@@ -2,39 +2,31 @@
 //lo mismo de formularios iniciales pero cambiando la base de datos por empleados
 // SHOW COLUMNS FROM empleado;
 require_once "../funcionesGenerales/funciones.php";
-$servername = "localhost";
-$username = "root";
-$password = "vincivinci";
-$dbname = "empleados";
+require_once "../funcionesGenerales/funcionesConexion.php";
 
 try {
-    //1. Conexión
-    $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+    $conn=crearConn();
     
-    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    
-    //desplegable
-    $stmt = $conn->prepare("SELECT cod_dpto, nombre_dpto FROM departamento");
-    $stmt->execute();
-    //tiene que ir obligatoriamente despues de excute, ya que utilizo los datos del "prepare" que solo ejecutara si pongo execute
-    $datos = $stmt->fetchAll(PDO::FETCH_ASSOC);//me da array de arrays cuyas claves son los nombres de las columnas. Con PDO::FETCH_BOTH:$datos[0]['cod_dpto'], $datos[0]['nom_dpto']  
-        
+    //desplegables
+    $desplegable1=crearInfoDesplegable("SELECT dni FROM empleado",$conn);
+    $desplegable2=crearInfoDesplegable("SELECT cod_dpto, nombre_dpto FROM departamento", $conn);
+       
     
 
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-        $seleccionDpto = limpiar($_POST["dpto"]);//aqui se usa el name, no el id
+        $seleccionDpto = limpiar($_POST["dpto"]);
         $seleccionDNI = limpiar($_POST["dni"]);
 
-        $conn->beginTransaction();//mejor dentro del if, asi solo se abre cuando hago POST
+        /*$conn->beginTransaction();//mejor dentro del if, asi solo se abre cuando hago POST
         
        
 
  
-        $stmt3->execute();
+
 
         $conn->commit();
 
-        echo "Se ha insertado correctamente";
+        echo "Se ha insertado correctamente";*/
 
         
         }
@@ -58,14 +50,27 @@ $conn = null;
 <BODY>
     <form name='alta' action=3empcambiodpto.php method='post'>
 
-        
-        <label for="dpto">Elige un departamento:</label>
-        <select id="dpto" name="opciones">
+        <label for="dpto">Elige el empleado:</label>
+        <select id="dpto" name="dni">
         <?php 
-        foreach ($datos as $dato) {
+        crearDesplegable($desplegable1,"dni" );
+        /*
+        foreach ($desplegable1 as $dato) {
+            $dni= $dato['dni'];
+            echo "<option value=".$dato['dni'].">" .$dato['dni']." </option>";
+        }*/?>
+        </select>
+
+
+        
+        <label for="dpto">Elige el nuevo departamento:</label>
+        <select id="dpto" name="dpto">
+        <?php 
+        crearDesplegable($desplegable2,"cod_dpto","nombre_dpto");
+        /*foreach ($desplegable2 as $dato) {
             $cod= $dato['cod_dpto'];
             echo "<option value=$cod>" .$dato['nombre_dpto']." </option>";
-        }?>
+        }*/?>
         </select>
 
        

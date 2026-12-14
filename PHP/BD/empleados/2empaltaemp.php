@@ -4,7 +4,7 @@
 require_once "../funcionesGenerales/funciones.php";
 $servername = "localhost";
 $username = "root";
-$password = "vincivinci";
+$password = "";
 $dbname = "empleados";
 
 try {
@@ -26,15 +26,15 @@ try {
         $dni = limpiar($_POST["dni"]);
         $nombre = limpiar($_POST["nombre"]);
         $ape1 = limpiar($_POST["ape1"]);
-        $ape2 = limpiar($_POST["ape2"]);
         $fechaNac = limpiar($_POST["fechaNac"]);
         $salario = limpiar($_POST["salario"]);
 
         $seleccionDpto = limpiar($_POST["opciones"]);//aqui se usa el name, no el id
         $fechaAlta = limpiar($_POST["fechaAlta"]);
 
+        var_dump($conn->inTransaction());
         $conn->beginTransaction();//mejor dentro del if, asi solo se abre cuando hago POST
-        
+        var_dump($conn->inTransaction());
         
 
         //insertar
@@ -82,7 +82,8 @@ catch(PDOException $e)
         //o isset($conn)
         $conn->rollBack();
     }
-    echo "Error:". $e->getMessage();
+    echo "Error:". $e->getMessage()."<br>";
+    echo "Línea: ".$e->getLine(). " en ".$e->getFile(). "<br>";
 }
 $conn = null;//posible mejora: meterlo dentro de un if (isset($conn) por si la conexión no se llega a producir
 
@@ -104,9 +105,6 @@ $conn = null;//posible mejora: meterlo dentro de un if (isset($conn) por si la c
 
         <label for="ape1">Primer apellido:</label>
         <input id='ape1' name='ape1' type='text' size=15><br>
-
-        <label for="ape2">Segundo apellido:</label>
-        <input id='ape2' name='ape2' type='text' size=15><br>
 
         <label for="fechaNac">Fecha de nacimiento: </label><!--por defecto es formato  AAAA-MM-DD -->
         <input id='fechaNac' name='fechaNac' type="date" size=15><br>

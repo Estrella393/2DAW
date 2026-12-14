@@ -5,7 +5,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     require_once "../funcionesGenerales/funciones.php";
     $servername = "localhost";
     $username = "root";
-    $password = "vincivinci";
+    $password = "";//contraseña casa: vincivinci
     $dbname = "empleados";
 
     #utilizar siempre POO (sirve para todas las bases de datos)

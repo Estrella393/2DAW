@@ -1,0 +1,39 @@
+<?php
+function crearConn(){
+    $servername = "localhost";
+    $username = "root";
+    $password = "";
+    $dbname = "empleados";
+    $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    return $conn;
+}
+
+
+function crearInfoDesplegable($select){
+    $conn=crearConn();//o estop o pasarlo como parametro, pero no se puede quedar null
+    $stmt = $conn->prepare($select);
+    $stmt->execute();
+    $desplegable = $stmt->fetchAll(PDO::FETCH_ASSOC);//Con PDO::FETCH_BOTH:$datos[0]['cod_dpto'], $datos[0]['nom_dpto'] 
+    return $desplegable; 
+}
+
+function crearDesplegable($desplegable, $valor, $texto=null){
+    if($texto==null){
+        foreach ($desplegable as $dato) {
+                $value= $dato[$valor];
+                echo "<option value=".$value.">" .$value." </option>";
+        }
+    }
+    else{
+        foreach ($desplegable as $dato) {
+                $value= $dato[$valor];
+                $contenido= $dato[$texto];
+                echo "<option value=".$value.">" .$contenido." </option>";
+        }
+    }
+
+}
+
+
+?>
