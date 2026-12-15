@@ -1,6 +1,12 @@
 
 <?php
 
+/*ESTRUCTURA ARRAY :
+cada jugador tendrá
+cartas
+resultado
+premio
+*/
 function limpiar($dato)
 {
 	$dato = trim($dato);
@@ -88,13 +94,18 @@ $cartas=[];
         $cartas[2] == $cartas[3]){
             return"Pareja";
         }
+        return "Nada";
         //si no estra en ninguno devuleve null
 
 }//OTRA FORMA: array_count_values($cartas) cuenta repeticiones y ordenar con sort()
 function jugar($arrayJugadoresCartas){
     foreach($arrayJugadoresCartas as $clave=>$jugador){
-        $resultado = resultado($jugador["cartas"]);//recordar poner el nombre del array asociativo$resultado=resultado($arrayJugadoresCartas);
-        $arrayJugadoresCartas[$clave]["resultado"] = $resultado;
+        $resultado = resultado($jugador["cartas"]);
+        //recordar poner el nombre del array asociativo$resultado=resultado($arrayJugadoresCartas);
+        $arrayJugadoresCartas[$clave] = [
+        'cartas' => $jugador['cartas'],
+        'resultado' => $resultado
+        ];
 
     }
     return $arrayJugadoresCartas;
@@ -102,24 +113,25 @@ function jugar($arrayJugadoresCartas){
 
 function calcularPremio($arrayJugadoresCartas, $apuesta){
 $jugadores=jugar($arrayJugadoresCartas);
+$premioTotal = 0;//calculo el premio entre todos, para eso voy sumando con +=
 foreach ($jugadores as $clave=>$jugador){
     if ($jugadores[$clave]["resultado"]=="Poker"){
-        $premio=$apuesta;
+        $premioTotal+=$apuesta;
     }
     else if ($jugadores[$clave]["resultado"]=="Trío"){
-        $premio=0.7*$apuesta;
+        $premioTotal+=0.7*$apuesta;
     }
     else if ($jugadores[$clave]["resultado"]=="Doble pareja"){
-        $premio=0.7*$apuesta;
+        $premioTotal+=0.7*$apuesta;
     }
     else if ($jugadores[$clave]["resultado"]=="Pareja"){
-        $premio=0.7*$apuesta;
+        $premioTotal+=0.7*$apuesta;
     }
     else{
         $premio=0;
     }
 }
-return $premio;
+return $premioTotal;
 }
 /*foreach ($arrayJugadoresCartasPuntuacion as $jugador){//o:as $jugador => $datos y acceder con $datos['puntuacion']
    foreach ($jugador['puntuacion'] as $puntuaciones) { */
@@ -132,9 +144,12 @@ $numGanadores = 0;
 $premioIndividual = 0;
 $arrayCompleto = [];
 foreach ($arrayJugadoresCartas as $clave => $jugador){
-    if (!isset($jugador['resultado']))  {
+    if ($jugador['resultado']!="Nada")  {
         $numGanadores++;
         $arrayJugadoresCartas[$clave]["ganador"] = true;
+    }
+    else {
+        $arrayJugadoresCartas[$clave]['ganador'] = false;
     }
 }
 if ($numGanadores>0) {//sino, se queda como esta inicializada en 0
@@ -146,6 +161,9 @@ $premio = 0;
         $premio = $premioIndividual;
     }
     $arrayCompleto[$jugador] = [
+        'cartas' => $datos['cartas'],
+        'resultado' => $datos['resultado'],
+        'ganador' => $datos['ganador'],
         'premio' => $premio
         ];
 }

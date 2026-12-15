@@ -36,7 +36,7 @@
     $partida=jugar($repartidas);
 
     var_dump($partida);
-
+    echo "<br>";
     $arrayCompleto=calcularPremioIndividual($partida,$bote);
 
     var_dump($arrayCompleto);
