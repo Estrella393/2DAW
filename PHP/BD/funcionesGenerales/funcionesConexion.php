@@ -2,7 +2,7 @@
 function crearConn(){
     $servername = "localhost";
     $username = "root";
-    $password = "vincivinci";
+    $password = "";//casa: vincivinci  inst:""
     $dbname = "empleados";
     $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);

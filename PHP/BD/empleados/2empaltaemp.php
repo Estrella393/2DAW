@@ -4,7 +4,7 @@
 require_once "../funcionesGenerales/funciones.php";
 $servername = "localhost";
 $username = "root";
-$password = "vincivinci";
+$password = "";
 $dbname = "empleados";
 
 try {

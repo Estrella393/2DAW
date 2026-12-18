@@ -41,7 +41,7 @@ catch(PDOException $e)
     rollBack($conn);
     echo "Error:". $e->getMessage();
 }
-if (isset($conn)){//por si no se llegara a hacer la conexion
+if ($conn!=){//por si no se llegara a hacer la conexion  if (isset($conn))
     $conn = null;
 }
 
